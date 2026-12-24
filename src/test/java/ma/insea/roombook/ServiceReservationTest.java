@@ -1,6 +1,7 @@
 package ma.insea.roombook;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -40,6 +41,14 @@ class ServiceReservationTest {
         service.reserver(salle12, "Amine", neufHeures, neufHeures.plusHours(2), 30);
         service.reserver(salle12, "Salma", neufHeures.plusHours(2), neufHeures.plusHours(3), 10);
         assertEquals(2, service.nombreDeReservations());
+    }
+
+    @Test
+    void creneauxConsecutifsNeSeChevauchentDansAucunSens() {
+        Reservation premier = new Reservation(salle12, "Amine", neufHeures, neufHeures.plusHours(2), 10);
+        Reservation second = new Reservation(salle12, "Salma", neufHeures.plusHours(2), neufHeures.plusHours(3), 10);
+        assertFalse(premier.chevauche(second));
+        assertFalse(second.chevauche(premier));
     }
 
     @Test
